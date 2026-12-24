@@ -1,4 +1,3 @@
 User-agent: *
-Disallow:
 Allow: /
-Sitemap: https://filipmilo.dev/sitemap.xml
+Sitemap: https://filipmilo.dev/sitemap-index.xml
