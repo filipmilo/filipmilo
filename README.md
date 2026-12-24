@@ -1,20 +1,13 @@
-# filipmilo.dev
+### Hi, I’m Filip
 
-Built using [Astro](https://astro.build).
+I’m a backend engineer who rebuilds things to understand them. I work at [AMD](https://www.amd.com) in Belgrade, and I’m mostly interested in distributed systems and software architecture.
 
-## Development
+Right now I’m building Tessera and learning system design.
 
-```sh
-npm install
-npm run dev
-npm run build
-```
+**Projects**
 
-## Content
+- [Tessera](https://github.com/filipmilo/tessera): a BitTorrent client in Rust, with a live terminal dashboard
+- [Gossip Glomers](https://github.com/filipmilo/gossip-glomers): solutions to Fly.io’s distributed systems challenges in Go
+- [Actor Framework](https://github.com/filipmilo/actor-framework): an actor model framework in Go, with communication between nodes
 
-- `src/content/posts` holds one Markdown file per blog post, served at `/<filename>/`
-- `src/content/projects` holds one Markdown file per project, sorted by `order`, each with an optional 9x9 pixel `glyph`
-- `src/data/now.ts` holds the Now section and its last updated date
-- `public/cv.pdf` is the PDF export of the CV Google Doc
-
-Pushing to `main` builds the site and publishes it to the `gh-pages` branch.
+[Website](https://filipmilo.dev) · [Blog](https://filipmilo.dev/blog/) · [CV](https://filipmilo.dev/cv.pdf) · [LinkedIn](https://www.linkedin.com/in/filip-milosevic-740a01207/)
