@@ -1,0 +1,71 @@
+---
+import { navigation, site } from '../data/site';
+
+const isCurrent = (href: string) => Astro.url.pathname.startsWith(href);
+---
+
+<header>
+  <a class="name" href="/">{site.title}</a>
+  <nav aria-label="Primary">
+    <ul>
+      {
+        navigation.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    padding-block: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+  }
+
+  a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    text-decoration: none;
+  }
+
+  .name {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a:hover,
+  li a[aria-current] {
+    color: var(--green);
+    box-shadow: inset 0 -2px var(--gold);
+  }
+
+  @media (max-width: 40rem) {
+    header {
+      font-size: 0.8125rem;
+    }
+
+    ul {
+      gap: 0 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<section id={id}>
+  <h2>{label}</h2>
+  <div><slot /></div>
+</section>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1.5rem 2rem;
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  h2 {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+    margin: 0;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 56rem) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    h2 {
+      position: static;
+    }
+  }
+</style>

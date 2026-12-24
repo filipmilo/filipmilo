@@ -1,0 +1,49 @@
+---
+import Now from '../components/Now.astro';
+import PostList from '../components/PostList.astro';
+import Projects from '../components/Projects.astro';
+import Section from '../components/Section.astro';
+import Wordmark from '../components/Wordmark.astro';
+import Layout from '../layouts/Layout.astro';
+import { getPosts } from '../lib/content';
+
+const latestPosts = (await getPosts()).slice(0, 3);
+---
+
+<Layout>
+  <Wordmark />
+  <div class="intro">
+    <h1 class="display">I’m a backend engineer who rebuilds things to understand them.</h1>
+    <div class="serif">
+      <p>
+        So far that means a BitTorrent client, an actor framework and an MS Paint clone. Away from the
+        keyboard it’s weightlifting, combat sports, books and video games.
+      </p>
+      <p><a href="/about/">More about me</a></p>
+    </div>
+  </div>
+  <Section id="now" label="/now"><Now /></Section>
+  <Section id="projects" label="/projects"><Projects /></Section>
+  <Section id="blog" label="/blog"><PostList posts={latestPosts} /></Section>
+</Layout>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    align-items: end;
+    gap: 1.5rem 3rem;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 3rem);
+  }
+
+  .serif {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  @media (max-width: 56rem) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

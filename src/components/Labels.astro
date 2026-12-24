@@ -1,0 +1,33 @@
+---
+interface Props {
+  labels: readonly { text: string; href?: string }[];
+}
+
+const { labels } = Astro.props;
+---
+
+<ul class="labels">
+  {labels.map(({ text, href }) => <li>{href ? <a href={href}>{text}</a> : text}</li>)}
+</ul>
+
+<style>
+  .labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    list-style: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>

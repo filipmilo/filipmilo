@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Glyph from './Glyph.astro';
+import Labels from './Labels.astro';
+import { getProjects } from '../lib/content';
+
+const projects = await Promise.all(
+  (await getProjects()).map(async (project) => ({
+    ...project.data,
+    labels: project.data.labels.map((text) => ({ text })),
+    Content: (await render(project)).Content,
+  })),
+);
+const featured = projects.filter(({ cover }) => cover);
+const others = projects.filter(({ cover }) => !cover);
+---
+
+{
+  featured.map(({ title, url, labels, cover, Content }) => (
+    <article class="featured">
+      <div class="lead">
+        <h3>
+          <a href={url}>{title}</a>
+        </h3>
+        <div class="text">
+          <Content />
+          <Labels labels={labels} />
+        </div>
+      </div>
+      {cover && (
+        <Image
+          src={cover.src}
+          alt={cover.alt}
+          widths={[480, 800, 1200, 1600]}
+          sizes="(max-width: 56rem) 92vw, 60rem"
+        />
+      )}
+    </article>
+  ))
+}
+<ul class="others">
+  {
+    others.map(({ title, url, labels, glyph, Content }) => (
+      <li>
+        {glyph && <Glyph rows={glyph} />}
+        <div class="text">
+          <h3>
+            <a href={url}>{title}</a>
+          </h3>
+          <Content />
+          <Labels labels={labels} />
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h3 a {
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+  }
+
+  h3 a:hover {
+    color: var(--green);
+  }
+
+  .text {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+  }
+
+  .lead {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1rem 2rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .featured h3 {
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+  }
+
+  .featured img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  .others {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem 2.5rem;
+    margin: 4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 48rem) {
+    .lead,
+    .others {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

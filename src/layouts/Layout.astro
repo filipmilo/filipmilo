@@ -1,0 +1,46 @@
+---
+import { Font } from 'astro:assets';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import { site } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.title}` : `${site.title} | Backend engineer`;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#e7ece8" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.title} RSS feed`} href="/rss.xml" />
+    <link rel="alternate" type="application/atom+xml" title={`${site.title} Atom feed`} href="/atom.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <Font cssVariable="--font-bricolage" preload />
+    <Font cssVariable="--font-literata" />
+    <Font cssVariable="--font-jetbrains" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <Nav />
+    <main id="content"><slot /></main>
+    <Footer />
+  </body>
+</html>

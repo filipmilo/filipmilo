@@ -1,0 +1,21 @@
+---
+interface Props {
+  rows: string[];
+}
+
+const palette: Record<string, string> = {
+  g: 'var(--green)',
+  y: 'var(--gold)',
+  b: 'var(--lapis)',
+  r: 'var(--porphyry)',
+  '.': 'var(--floor)',
+};
+
+const tiles = Astro.props.rows.flatMap((row, y) =>
+  [...row].map((code, x) => ({ x, y, fill: palette[code] })),
+);
+---
+
+<svg viewBox="0 0 89 89" width="89" height="89" aria-hidden="true">
+  {tiles.map(({ x, y, fill }) => <rect x={x * 10} y={y * 10} width="9" height="9" style={`fill: ${fill}`} />)}
+</svg>

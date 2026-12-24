@@ -1,0 +1,14 @@
+---
+import Labels from '../components/Labels.astro';
+import PostList from '../components/PostList.astro';
+import Page from '../layouts/Page.astro';
+import { getPosts, tagPath, uniqueTags } from '../lib/content';
+
+const posts = await getPosts();
+const labels = uniqueTags(posts).map((tag) => ({ text: `#${tag}`, href: tagPath(tag) }));
+---
+
+<Page title="Blog" description="Notes on software architecture, distributed systems and side projects.">
+  <Labels slot="meta" labels={labels} />
+  <PostList posts={posts} />
+</Page>

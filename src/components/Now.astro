@@ -1,0 +1,151 @@
+---
+import { activities, updated } from '../data/now';
+
+const updatedLabel = updated.toLocaleDateString('en-GB', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const cells = Array.from({ length: 24 }, (_, index) => index);
+---
+
+<div class="dashboard">
+  <p class="title">What I’m developing now</p>
+  <ul>
+    {
+      activities.map(({ label, title, description, href, complete }) => (
+        <li>
+          <p class="state">{label}</p>
+          <div class="pieces" class:list={{ complete }} aria-hidden="true">
+            {cells.map((cell) => (
+              <span style={`--delay: ${(cell * 7) % 24}`} />
+            ))}
+          </div>
+          <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+          <p class="description">{description}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="updated">
+    Updated <time datetime={updated.toISOString()}>{updatedLabel}</time>
+  </p>
+</div>
+
+<style>
+  .dashboard {
+    padding: 0.75rem;
+    border-radius: 2px;
+    background: var(--pine);
+    color: var(--mint);
+  }
+
+  .dashboard > p {
+    position: relative;
+    z-index: 1;
+    width: max-content;
+    margin-inline: auto;
+    padding-inline: 0.75rem;
+    background: var(--pine);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+  }
+
+  .title {
+    font-weight: 600;
+  }
+
+  ul {
+    display: grid;
+    gap: 2.75rem;
+    margin: -0.75rem 0;
+    padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+    border: 1px solid rgb(218 232 223 / 0.45);
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1.5rem;
+  }
+
+  .state {
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .pieces {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    gap: 2px;
+  }
+
+  .pieces span {
+    height: 8px;
+    background: var(--leaf);
+  }
+
+  .pieces:not(.complete) span {
+    animation: fetch 6s calc(var(--delay) * -0.25s) infinite;
+  }
+
+  h3,
+  .description {
+    grid-column: 2;
+  }
+
+  h3 {
+    margin: 0.9rem 0 0.35rem;
+    font-size: 1.875rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .description {
+    max-width: 36rem;
+  }
+
+  @keyframes fetch {
+    0%,
+    100% {
+      opacity: 0.2;
+    }
+
+    8%,
+    52% {
+      opacity: 1;
+    }
+
+    60% {
+      opacity: 0.2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pieces:not(.complete) span {
+      animation: none;
+    }
+
+    .pieces:not(.complete) span:nth-child(3n) {
+      opacity: 0.2;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.5rem;
+    }
+
+    h3,
+    .description {
+      grid-column: 1;
+      margin-block: 0;
+    }
+  }
+</style>

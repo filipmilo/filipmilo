@@ -1,0 +1,55 @@
+---
+import { profiles } from '../data/site';
+---
+
+<footer>
+  <p class="serif">I’m always open to discussions about software and programming challenges.</p>
+  <p class="email"><strong>fmilosevic</strong> at <strong>proton</strong> dot <strong>me</strong></p>
+  <ul>
+    {profiles.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+  </ul>
+</footer>
+
+<style>
+  footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 1rem 2rem;
+    margin-top: 2rem;
+    padding-block: 2.5rem 3rem;
+    border-top: 2px solid var(--green);
+  }
+
+  .serif {
+    grid-column: 1 / -1;
+    max-width: 30rem;
+  }
+
+  .email {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  strong {
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  ul {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    list-style: none;
+  }
+
+  @media (max-width: 40rem) {
+    footer {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

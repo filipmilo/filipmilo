@@ -1,0 +1,145 @@
+:root {
+  --marble: #e7ece8;
+  --floor: #d6dfd9;
+  --line: #bccac1;
+  --pine: #12291f;
+  --mint: #dae8df;
+  --green: #0b6b4a;
+  --leaf: #3fae7c;
+  --gold: #e0a526;
+  --lapis: #274690;
+  --porphyry: #9b3b45;
+  --font-sans: var(--font-bricolage);
+  --font-serif: var(--font-literata);
+  --font-mono: var(--font-jetbrains);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  background: var(--marble);
+  color: var(--pine);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+h1,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lapis);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--pine);
+}
+
+.skip {
+  position: fixed;
+  z-index: 2;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--pine);
+  color: var(--mint);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.display {
+  font-size: clamp(2.25rem, 1.2rem + 4vw, 4.25rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.prose {
+  max-width: 40rem;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.prose > * + * {
+  margin-top: 1.25rem;
+}
+
+.prose h2 {
+  margin-top: 2.75rem;
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.prose a {
+  color: var(--green);
+}
+
+.prose ul {
+  padding-left: 1.25rem;
+}
+
+.prose li::marker {
+  color: var(--green);
+}
+
+.prose li + li {
+  margin-top: 0.5rem;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

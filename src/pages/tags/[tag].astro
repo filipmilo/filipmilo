@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import PostList from '../../components/PostList.astro';
+import Page from '../../layouts/Page.astro';
+import { getPosts, uniqueTags } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return uniqueTags(posts).map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter(({ data }) => data.tags.includes(tag)) },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { tag, posts } = Astro.props;
+---
+
+<Page title={`#${tag}`} description={`Blog posts tagged ${tag}.`}>
+  <PostList posts={posts} />
+</Page>

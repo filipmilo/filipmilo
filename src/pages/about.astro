@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro';
+import { profiles } from '../data/site';
+---
+
+<Page title="About me" description="Backend engineer at AMD, interested in distributed systems and software architecture.">
+  <div class="prose">
+    <p>Hello! I’m Filip.</p>
+    <p>
+      I’m a professional <strong>backend engineer</strong>, primarily interested in
+      <strong>distributed systems</strong> and <strong>software architecture</strong>. I work full-time
+      at <a href="https://www.amd.com">AMD</a>, based in Belgrade, Serbia.
+    </p>
+    <p>
+      I hold a master’s degree in High Performance Computing from the Faculty of Technical Sciences in
+      Novi Sad. These days I’m building <a href="https://github.com/filipmilo/tessera">Tessera</a> and
+      learning system design.
+    </p>
+    <p>
+      When I’m not programming I’m usually into weightlifting, combat sports, books or video games. My
+      editor and terminal setup lives in my <a href="https://github.com/filipmilo/dotfiles">dotfiles</a>.
+    </p>
+    <p>
+      Feel free to reach out. I’m always open to discussions about software and programming challenges!
+      My work history is in <a href="/cv.pdf">my CV</a>, and you can also find me here:
+    </p>
+    <ul>
+      {profiles.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+  </div>
+</Page>

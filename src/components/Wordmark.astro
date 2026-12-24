@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+---
+
+<div class="wordmark" data-wordmark>
+  <canvas role="img" aria-label={site.title}></canvas>
+  <noscript><p class="fallback">{site.title}</p></noscript>
+  <p class="status" aria-hidden="true">
+    <span><span data-count>0/0</span> pieces</span>
+    <span class="bar"></span>
+  </p>
+</div>
+
+<script>
+  import { mountWordmark } from '../lib/wordmark';
+
+  document.querySelectorAll<HTMLElement>('[data-wordmark]').forEach(mountWordmark);
+</script>
+
+<style>
+  .wordmark {
+    --progress: 0;
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 150 / 37;
+    font-family: var(--font-sans);
+  }
+
+  canvas[width] {
+    aspect-ratio: auto;
+  }
+
+  .fallback {
+    color: var(--green);
+    font-size: 18vw;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(var(--green) 0 0) left / calc(var(--progress) * 100%) 100% no-repeat
+      var(--line);
+  }
+
+  @media (max-width: 40rem) {
+    canvas {
+      aspect-ratio: 66 / 55;
+    }
+  }
+</style>
