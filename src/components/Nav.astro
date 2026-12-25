@@ -1,4 +1,5 @@
 ---
+import ThemeSwitch from './ThemeSwitch.astro';
 import { navigation, site } from '../data/site';
 
 const isCurrent = (href: string) => Astro.url.pathname.startsWith(href);
@@ -19,15 +20,16 @@ const isCurrent = (href: string) => Astro.url.pathname.startsWith(href);
       }
     </ul>
   </nav>
+  <ThemeSwitch />
 </header>
 
 <style>
   header {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.25rem 2rem;
+    gap: 0.25rem 1.5rem;
     padding-block: 1.5rem;
     font-family: var(--font-mono);
     font-size: 0.9375rem;
@@ -40,6 +42,7 @@ const isCurrent = (href: string) => Astro.url.pathname.startsWith(href);
   }
 
   .name {
+    margin-right: auto;
     color: var(--green);
     font-weight: 600;
   }
@@ -62,6 +65,11 @@ const isCurrent = (href: string) => Astro.url.pathname.startsWith(href);
   @media (max-width: 40rem) {
     header {
       font-size: 0.8125rem;
+    }
+
+    nav {
+      order: 1;
+      width: 100%;
     }
 
     ul {

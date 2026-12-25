@@ -22,7 +22,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#e7ece8" />
+    <meta name="theme-color" content="#0a1510" data-dark="#0a1510" data-light="#e7ece8" />
+    <script is:inline>
+      if (localStorage.getItem('theme') === 'light') {
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        document.documentElement.dataset.theme = 'light';
+        themeColor.content = themeColor.dataset.light;
+      }
+    </script>
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />

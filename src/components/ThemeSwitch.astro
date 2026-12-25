@@ -1,0 +1,73 @@
+---
+const icons = {
+  moon: ['..###..', '.###...', '###....', '###....', '###...#', '.#####.', '..###..'],
+  sun: ['#..#..#', '.......', '..###..', '#.###.#', '..###..', '.......', '#..#..#'],
+};
+
+const tilesOf = (rows: string[]) =>
+  rows.flatMap((row, y) => [...row].flatMap((code, x) => (code === '#' ? [{ x, y }] : [])));
+---
+
+<button type="button" role="switch" aria-checked="true" aria-label="Dark mode" data-theme-switch>
+  {
+    Object.entries(icons).map(([name, rows]) => (
+      <svg class={name} viewBox="0 0 69 69" width="21" height="21" aria-hidden="true">
+        {tilesOf(rows).map(({ x, y }) => (
+          <rect x={x * 10} y={y * 10} width="9" height="9" />
+        ))}
+      </svg>
+    ))
+  }
+</button>
+
+<script>
+  import { currentTheme, oppositeOf, setTheme } from '../lib/theme';
+
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-switch]')!;
+  const syncState = () => button.setAttribute('aria-checked', String(currentTheme() === 'dark'));
+
+  syncState();
+  button.addEventListener('click', () => {
+    setTheme(oppositeOf(currentTheme()));
+    syncState();
+  });
+</script>
+
+<style>
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-right: -0.4rem;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: none;
+    color: var(--green);
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--floor);
+  }
+
+  svg {
+    fill: currentColor;
+  }
+
+  .sun,
+  :global([data-theme='light']) .moon {
+    display: none;
+  }
+
+  :global([data-theme='light']) .sun {
+    display: block;
+  }
+
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+</style>

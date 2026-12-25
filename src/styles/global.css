@@ -1,17 +1,30 @@
 :root {
-  --marble: #e7ece8;
-  --floor: #d6dfd9;
-  --line: #bccac1;
+  color-scheme: dark;
+  --marble: #0a1510;
+  --ink: #dae8df;
+  --floor: #1b2e25;
+  --line: #2f473b;
   --pine: #12291f;
   --mint: #dae8df;
-  --green: #0b6b4a;
+  --green: #4fc08d;
   --leaf: #3fae7c;
   --gold: #e0a526;
-  --lapis: #274690;
-  --porphyry: #9b3b45;
+  --lapis: #7f9be6;
+  --porphyry: #cf6f7a;
   --font-sans: var(--font-bricolage);
   --font-serif: var(--font-literata);
   --font-mono: var(--font-jetbrains);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --marble: #e7ece8;
+  --ink: #12291f;
+  --floor: #d6dfd9;
+  --line: #bccac1;
+  --green: #0b6b4a;
+  --lapis: #274690;
+  --porphyry: #9b3b45;
 }
 
 *,
@@ -30,7 +43,7 @@ body {
   margin: 0 auto;
   padding-inline: clamp(1rem, 4vw, 3rem);
   background: var(--marble);
-  color: var(--pine);
+  color: var(--ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.5;
