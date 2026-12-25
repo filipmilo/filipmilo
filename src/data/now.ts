@@ -1,4 +1,4 @@
-export const updated = new Date('2026-12-24');
+export const updated = new Date('2026-12-25');
 
 export const activities = [
   {
@@ -17,10 +17,9 @@ export const activities = [
       'Studying how large systems are put together, and working through distributed systems challenges in Go to see where they break.',
   },
   {
-    label: 'Finished',
-    complete: true,
-    title: 'Master’s degree',
-    description:
-      'I graduated in High Performance Computing from the Faculty of Technical Sciences in Novi Sad.',
+    label: 'Tinkering',
+    complete: false,
+    title: 'Homelab',
+    description: 'Working on my homelab.',
   },
 ];
