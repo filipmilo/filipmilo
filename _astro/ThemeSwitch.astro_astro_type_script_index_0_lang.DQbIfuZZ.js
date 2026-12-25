@@ -1,0 +1,1 @@
+import{i,r,t}from"./theme.Pyv_CFMZ.js";var n=document.querySelector(`[data-theme-switch]`),e=()=>n.setAttribute(`aria-checked`,String(t()===`dark`));e(),n.addEventListener(`click`,()=>{i(r(t())),e()});
